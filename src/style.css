@@ -400,20 +400,44 @@ table tbody tr:hover {
 
 #linhas-tbody tr[data-id] > .col-desc {
   position: relative;
-  padding-left: 34px;
+  padding-left: 42px;
+}
+
+.linha-acoes-ordem {
+  position: absolute;
+  left: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.linha-copiar-btn,
+.linha-arraste-handle {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 22px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #8292a3;
+  line-height: 1;
+}
+
+.linha-copiar-btn {
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.linha-copiar-btn:hover {
+  color: var(--azul);
 }
 
 .linha-arraste-handle {
-  position: absolute;
-  left: 8px;
-  top: 50%;
-  transform: translateY(-50%);
-  border: 0;
-  padding: 4px 2px;
-  background: transparent;
-  color: #8292a3;
   font-size: 19px;
-  line-height: 1;
   cursor: grab;
   touch-action: none;
 }

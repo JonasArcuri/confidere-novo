@@ -1232,7 +1232,10 @@ function adicionarLinha(desc = '', area = '', material = '', custoMaterial = '',
 
     tr.innerHTML = `
 <td class="col-desc">
-  <button type="button" class="linha-arraste-handle" aria-label="Arrastar para reorganizar item" title="Clique e arraste para reorganizar" draggable="false">⠿</button>
+  <div class="linha-acoes-ordem">
+    <button type="button" class="linha-copiar-btn" aria-label="Copiar item" title="Copiar item" onclick="duplicarLinhaOrcamento(${id})">⧉</button>
+    <button type="button" class="linha-arraste-handle" aria-label="Arrastar para reorganizar item" title="Clique e arraste para reorganizar" draggable="false">⠿</button>
+  </div>
   <div class="desc-dropdown-wrapper" style="position:relative">
     <button type="button" id="desc-btn-${id}" class="desc-select-btn" onclick="toggleDropdownDesc(${id})" style="${descManualVal ? 'display:none' : ''}">${escapeHtml(desc || 'Selecione o servi\u00e7o')}</button>
     <div id="desc-dropdown-${id}" class="desc-dropdown-panel" style="display:none;">
@@ -1604,6 +1607,23 @@ function coletarLinhaPorId(rowId) {
         total: subtotalMaterial + subtotalMao,
         baseId: tr.dataset.baseId || ''
     };
+}
+
+function duplicarLinhaOrcamento(rowId) {
+    const linha = coletarLinhaPorId(rowId);
+    if (!linha) return;
+    adicionarLinha(
+        linha.desc,
+        linha.area,
+        linha.materialArr,
+        linha.custoMaterial,
+        linha.custoMao,
+        linha.total,
+        linha.areaLabel,
+        linha.tipo === 'opcao' ? { tipo: 'opcao', baseId: linha.baseId } : {}
+    );
+    calcularTotais();
+    mostrarToast('Item copiado para o final do orçamento.', 'sucesso');
 }
 
 function calcularLinha(id) {
