@@ -4628,7 +4628,7 @@ Object.assign(window, {
     mudarAba, renderizarInicio, alternarValoresFinanceirosInicio, navegarKpiInicio, aplicarPermissoesUsuario, renderizarAdminMaster, salvarPermissoesAdmin,
     renderizarAcessos, criarSubusuario, salvarSubusuario,
     subModuloGestaoPermitido, primeiraSubAbaGestaoPermitida, aplicarPermissoesSubAbasGestao,
-    adicionarLinha, removerLinha, calcularLinha, calcularTotais,
+    adicionarLinha, duplicarLinhaOrcamento, removerLinha, calcularLinha, calcularTotais,
     adicionarCabecalho, removerCabecalho, selecionarCabecalho, filtrarCabecalhoOpcoes, abrirDropdownCabecalho,
     toggleDesconto, aplicarDesconto, limparDesconto, atualizarDescontoPorPercentual, atualizarDescontoPorValor,
     togglePagamento, aplicarPagamento, limparPagamento, handlePgtoChange, calcularSaldo,
