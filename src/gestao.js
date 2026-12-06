@@ -99,6 +99,27 @@ function pedirNovaHoraAgendamento(id, novaData) {
   setTimeout(() => document.getElementById('agend-hora')?.focus(), 80);
 }
 
+async function marcarAgendamentoCumprido(id, cumprido) {
+  const ag = agendamentos.find(item => item.id === id);
+  if (!ag || isEtapaObra(ag)) return;
+  const valorAnterior = Boolean(ag.cumprido);
+  ag.cumprido = Boolean(cumprido);
+  try {
+    await DB.salvarAgendamento({ cumprido: ag.cumprido }, id);
+    if (detalheDiaAtual) {
+      const dia = Number(detalheDiaAtual.slice(-2));
+      abrirDiaDetalhe(detalheDiaAtual, dia);
+    }
+    renderizarCalendario();
+    mostrarToast(ag.cumprido ? 'Agendamento marcado como cumprido.' : 'Agendamento reaberto.', 'sucesso');
+  } catch (err) {
+    console.error(err);
+    ag.cumprido = valorAnterior;
+    if (detalheDiaAtual) abrirDiaDetalhe(detalheDiaAtual, Number(detalheDiaAtual.slice(-2)));
+    mostrarToast('Erro ao atualizar o agendamento.', 'erro');
+  }
+}
+
 async function moverAgendamentoParaDia(id, novaData) {
   const ag = agendamentos.find(a => a.id === id);
   if (!ag || ag.data === novaData) return;
@@ -252,11 +273,12 @@ function abrirDiaDetalhe(dataStr, dia) {
     html += '<div class="detalhe-secao-label">Agendamentos</div>';
     agsComuns.forEach(ev => {
       const func = funcionarios.find(f => f.id === ev.funcionarioId);
-      html += `<div class="detalhe-item agend agendamento-draggable" draggable="true" ondragstart="iniciarArrasteAgendamento(event, '${escapeAttr(ev.id)}')" ondragend="finalizarArrasteAgendamento()">
+      html += `<div class="detalhe-item agend ${ev.cumprido ? 'cumprido' : ''} agendamento-draggable" draggable="true" ondragstart="iniciarArrasteAgendamento(event, '${escapeAttr(ev.id)}')" ondragend="finalizarArrasteAgendamento()">
         <div class="detalhe-item-titulo">${escapeHtml(ev.cliente || ev.titulo || '')}</div>
         <div class="detalhe-item-meta">${formatarHora(ev.hora) ? 'Hora: ' + escapeHtml(formatarHora(ev.hora)) + ' · ' : ''}${func ? 'Funcionário: ' + escapeHtml(func.nome) : ''}</div>
         ${ev.local ? `<div class="detalhe-item-meta">Local: ${escapeHtml(ev.local)}</div>` : ''}
         ${ev.obs ? `<div class="detalhe-item-obs">${escapeHtml(ev.obs)}</div>` : ''}
+        <label class="agendamento-cumprido"><input type="checkbox" ${ev.cumprido ? 'checked' : ''} onchange="marcarAgendamentoCumprido('${escapeAttr(ev.id)}', this.checked)"> Cumprido</label>
         <div class="detalhe-item-acoes"><button class="btn-mini editar" onclick="editarAgendamento('${escapeAttr(ev.id)}')">Editar</button><button class="btn-mini excluir" onclick="excluirAgendamento('${escapeAttr(ev.id)}')">Excluir</button></div>
       </div>`;
     });
@@ -1114,7 +1136,7 @@ Object.assign(window, {
   mudarSubAba,
   renderizarCalendario, calAnterior, calProximo, calHoje,
   iniciarArrasteAgendamento, finalizarArrasteAgendamento, moverAgendamentoParaDia,
-  abrirDiaDetalhe, fecharDetalheDia, getEventosDia,
+  abrirDiaDetalhe, fecharDetalheDia, getEventosDia, marcarAgendamentoCumprido,
   abrirModalAgendamento, fecharModalAgendamento, abrirAgendamentoNoDiaSelecionado, editarAgendamento, salvarAgendamento, excluirAgendamento, abrirEtapaParaObra,
   abrirAgendamentoParaObra,
   renderizarFuncionarios, abrirModalFuncionario, fecharModalFuncionario, editarFuncionario, salvarFuncionario, confirmarExcluirFuncionario,

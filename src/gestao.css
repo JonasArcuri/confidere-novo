@@ -621,6 +621,32 @@ body.arrastando-agendamento #modal-detalhe-dia .modal-gestao {
   border-left-color: var(--laranja);
 }
 
+.detalhe-item.agend.cumprido {
+  opacity: 0.72;
+}
+
+.detalhe-item.agend.cumprido .detalhe-item-titulo {
+  text-decoration: line-through;
+}
+
+.agendamento-cumprido {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 9px;
+  color: var(--azul);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.agendamento-cumprido input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--azul-meio);
+}
+
 .detalhe-item-titulo {
   font-weight: 600;
   font-size: 14px;
